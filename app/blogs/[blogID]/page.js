@@ -1,5 +1,12 @@
 import Link from "next/link";
 
+export async function generateMetadata({ params }) {
+  const { blogID } = await params;
+  return {
+    title: `Blog ID ${blogID}`,
+  };
+}
+
 export default async function BlogID({ params }) {
   const { blogID } = await params;
   return (
